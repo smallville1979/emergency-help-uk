@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Financial Help Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #1a1a1a;
+            color: #00ff00;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #0a0a0a;
+            border: 2px solid #00ff00;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        #game-screen {
+            min-height: 300px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 3px solid #00ff00;
+        }
+
+        .choices {
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #003300;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background-color: #00ff00;
+            color: #000;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        .progress {
+            margin-top: 20px;
+            padding: 10px;
+            border-top: 1px solid #00ff00;
+        }
+
+        .completed-step {
+            color: #00aa00;
+            margin: 5px 0;
+        }
+
+        .link-box {
+            background-color: #002200;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #00ff00;
+        }
+
+        a {
+            color: #00ffff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .warning {
+            color: #ffff00;
+        }
+
+        .urgent {
+            color: #ff0000;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.5; }
+        }
+
+        .resource-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .resource-list li {
+            padding: 5px 0;
+            padding-left: 20px;
+        }
+
+        .resource-list li:before {
+            content: ">";
+            margin-right: 10px;
+            color: #00ff00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🆘 EMERGENCY FINANCIAL HELP GUIDE 🆘</h1>
+        <div id="game-screen"></div>
+        <div id="progress" class="progress" style="display: none;">
+            <strong>COMPLETED STEPS:</strong>
+            <div id="progress-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const gameData = {
+            completedSteps: [],
+            urgencyLevel: 0,
+            hasID: false,
+            canWait: false
+        };
+
+        const scenes = {
+            start: {
+                text: `Welcome to the Emergency Financial Help Guide.
+
+<span class="urgent">⚠️ IF YOU HAVEN'T EATEN IN DAYS, THIS IS URGENT ⚠️</span>
+
+This guide will walk you through immediate steps you can take to get financial help TODAY.
+
+First, let's assess your situation...`,
+                choices: [
+                    { text: "Start the guide", next: "assess_urgency" }
+                ]
+            },
+
+            assess_urgency: {
+                text: `How urgent is your situation?`,
+                choices: [
+                    { text: "CRITICAL - Haven't eaten in days, no money at all", next: "critical_path", urgency: 3 },
+                    { text: "URGENT - Need money within 24 hours", next: "urgent_path", urgency: 2 },
+                    { text: "Soon - Need money within a few days", next: "normal_path", urgency: 1 }
+                ]
+            },
+
+            critical_path: {
+                text: `<span class="urgent">⚠️ CRITICAL SITUATION DETECTED ⚠️</span>
+
+Listen carefully - you need help RIGHT NOW. Here's what to do IMMEDIATELY:
+
+<div class="link-box">
+<strong>STEP 1: IMMEDIATE FOOD ACCESS (0-2 hours)</strong>
+<ul class="resource-list">
+<li><strong>OLIO APP</strong> - Download now, find FREE food near you. Some locations offer FREE KFC and supermarket food going out of date.</li>
+<li><strong>Food Banks</strong> - Email Citizens Advice NOW for emergency food vouchers (same day possible)</li>
+<li><strong>Ask Anyone</strong> - Knock on a neighbor's door, call a friend, even a stranger. Say: "I haven't eaten in days, can you spare some bread?" People WILL help.</li>
+</ul>
+</div>
+
+<div class="link-box warning">
+<strong>STEP 2: EMERGENCY CASH (Today)</strong>
+<ul class="resource-list">
+<li><strong>Council Crisis Grant</strong> - Contact your local council NOW - many have emergency grants for exactly this situation</li>
+<li><strong>Citizens Advice</strong> - Email them about fuel vouchers (can be converted to cash at post office)</li>
+<li><strong>Churches/Charities</strong> - Many provide same-day emergency help</li>
+</ul>
+</div>
+
+Before we continue with money-making options, have you contacted Citizens Advice or your local council yet?`,
+                choices: [
+                    { text: "Yes, I've contacted them / Will do it now", next: "has_id_check" },
+                    { text: "Show me how to contact them", next: "contact_info" }
+                ]
+            },
+
+            contact_info: {
+                text: `<strong>HOW TO GET IMMEDIATE HELP:</strong>
+
+<div class="link-box">
+<strong>📧 CITIZENS ADVICE:</strong>
+- Website: citizensadvice.org.uk
+- Phone: 0800 144 8848
+- Ask for: Emergency food vouchers + fuel vouchers
+
+<strong>🏛️ LOCAL COUNCIL CRISIS GRANT:</strong>
+- Google: "[Your City] council crisis grant"
+- Call your council and ask for the welfare/crisis team
+- Explain you haven't eaten and have no money - they have emergency funds for this
+
+<strong>📱 DOWNLOAD OLIO APP NOW:</strong>
+- Search "OLIO" in app store
+- Free food available for pickup today
+- No signup barriers, works immediately
+</div>
+
+Contact them RIGHT NOW before continuing. I'll wait...`,
+                choices: [
+                    { text: "Done - show me money options", next: "has_id_check" }
+                ]
+            },
+
+            has_id_check: {
+                text: `Now let's get you some money today. Many services require photo ID (passport, driving license).
+
+Do you have valid photo ID?`,
+                choices: [
+                    { text: "Yes, I have photo ID", next: "quick_money_with_id", hasID: true },
+                    { text: "No ID available", next: "quick_money_no_id", hasID: false }
+                ]
+            },
+
+            quick_money_with_id: {
+                text: `<strong>💰 FASTEST MONEY WITH ID (Same Day):</strong>
+
+<div class="link-box">
+<strong>1️⃣ BISCUIT / ZOPA BANK (£10 in hours)</strong>
+- Sign up with ID
+- Get £10 credited within a few hours
+- Search online for current signup links
+</div>
+
+<div class="link-box">
+<strong>2️⃣ ZILCH (£5 instantly)</strong>
+- Link: <a href="https://customers.payzilch.com/signup?inviteCode=YfTRC0" target="_blank">Join Zilch</a>
+- Get FREE £5 when you join
+- Borrow interest-free for a few weeks
+- Can spend immediately
+</div>
+
+<div class="link-box">
+<strong>3️⃣ REVOLUT (£20 reward)</strong>
+- Link: <a href="https://revolut.com/referral/?referral-code=tomfd6a!JUL1-26-AR-H2&geo-redirect" target="_blank">Join Revolut</a>
+- Spend £1, get £20 back
+- Link with PayPal for flexibility
+- Short-term interest-free credit available
+</div>
+
+<div class="link-box">
+<strong>4️⃣ PAYPAL (£10 reward + credit)</strong>
+- Link: <a href="https://py.pl/qya8oD29pO" target="_blank">Join PayPal</a>
+- Earn £10 when you spend £5
+- Use at shops or buy from "Too Good To Go" app (cheap food)
+- 2 bags from ASDA for ~£6 = 6 days of food
+- PayPal offers short-term interest-free credit
+</div>
+
+<div class="link-box">
+<strong>5️⃣ ATOM BANK (Bonus)</strong>
+- Link: <a href="https://playatom.co.uk/register?ref=TOM-C5850D8B" target="_blank">Join Atom Bank</a>
+- Digital bank with signup rewards
+- Save and earn interest
+- Requires ID
+</div>
+
+Which would you like to try first?`,
+                choices: [
+                    { text: "I'll sign up for these - what's next?", next: "supermarket_tips" },
+                    { text: "Show me no-ID options too", next: "quick_money_no_id" }
+                ]
+            },
+
+            quick_money_no_id: {
+                text: `<strong>💰 MONEY WITHOUT ID:</strong>
+
+<div class="link-box warning">
+<strong>🥫 IMMEDIATE FOOD (No ID needed):</strong>
+- <strong>OLIO app</strong> - FREE food, no ID required
+- <strong>Food banks</strong> - Usually no ID needed, just your name
+- <strong>Supermarkets Sunday evenings</strong> - Yellow sticker sales near closing time
+- <strong>Too Good To Go app</strong> - Cheap food bags (if you can get £3-6)
+</div>
+
+<div class="link-box">
+<strong>💵 EMERGENCY CASH (Harder without ID):</strong>
+- <strong>Street asking/begging</strong> - Can make significant money per day (not ideal but works)
+- <strong>Odd jobs</strong> - Post on local Facebook groups offering help with gardens, cleaning, moving, etc.
+- <strong>Sell items</strong> - Anything you can spare on Facebook Marketplace, Gumtree
+- <strong>Charity help</strong> - Churches often give cash assistance, no questions asked
+</div>
+
+<span class="warning">⚠️ Getting ID should be a priority for accessing more services</span>`,
+                choices: [
+                    { text: "Continue to food-saving tips", next: "supermarket_tips" }
+                ]
+            },
+
+            urgent_path: {
+                text: `<strong>⏰ URGENT: Need money within 24 hours</strong>
+
+You have a bit more time, so let's be strategic. Do you have photo ID?`,
+                choices: [
+                    { text: "Yes, I have ID", next: "urgent_with_id", hasID: true },
+                    { text: "No ID", next: "urgent_no_id", hasID: false }
+                ]
+            },
+
+            urgent_with_id: {
+                text: `<strong>24-HOUR MONEY PLAN:</strong>
+
+<div class="link-box">
+<strong>OPTION 1: Bank Switching (£50+ in days)</strong>
+<ul class="resource-list">
+<li><strong>Lloyds Bank</strong> - £50 for opening new account</li>
+<li>Link: <a href="https://apply.lloydsbank.co.uk/sales-content/cwa/l/onboardpca/index-app.html" target="_blank">Apply here</a></li>
+<li>Usually credited within a few days</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>OPTION 2: Quick Sign-up Bonuses</strong>
+<ul class="resource-list">
+<li>Zilch - £5 instant</li>
+<li>Revolut - Spend £1 get £20</li>
+<li>PayPal - Spend £5 get £10</li>
+<li>Biscuit/Zopa - £10 in hours</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>OPTION 3: Credit Builder Card</strong>
+<ul class="resource-list">
+<li><strong>Zable</strong> - <a href="https://zable.co.uk/join?c=tom-d4c40&type=cardsApplication" target="_blank">Apply here</a></li>
+<li>For bad/no credit - HIGH interest</li>
+<li>Only use if desperate, pay off monthly</li>
+</ul>
+</div>`,
+                choices: [
+                    { text: "Continue to food tips", next: "supermarket_tips" },
+                    { text: "Show me council/charity options", next: "council_support" }
+                ]
+            },
+
+            urgent_no_id: {
+                text: `Without ID your options are limited but not impossible:
+
+<div class="link-box">
+<strong>IMMEDIATE ACTIONS:</strong>
+<ul class="resource-list">
+<li><strong>Citizens Advice</strong> - Emergency vouchers (food + fuel)</li>
+<li><strong>Council Crisis Grant</strong> - Emergency cash grants</li>
+<li><strong>Local churches</strong> - Often provide cash help</li>
+<li><strong>OLIO app</strong> - Free food</li>
+<li><strong>Community groups</strong> - Facebook local groups often have helping communities</li>
+</ul>
+</div>
+
+<span class="warning">PRIORITY: Get ID sorted (provisional driving license = £34, takes ~1 week)</span>`,
+                choices: [
+                    { text: "Continue", next: "supermarket_tips" }
+                ]
+            },
+
+            normal_path: {
+                text: `You have a few days to sort this out. Let's build a comprehensive plan.
+
+Do you have photo ID?`,
+                choices: [
+                    { text: "Yes", next: "normal_with_id", hasID: true },
+                    { text: "No", next: "normal_no_id", hasID: false }
+                ]
+            },
+
+            normal_with_id: {
+                text: `<strong>COMPREHENSIVE MONEY PLAN (1-7 days):</strong>
+
+<div class="link-box">
+<strong>TIER 1: Quick wins (Today-Tomorrow)</strong>
+<ul class="resource-list">
+<li>Zilch: £5 instant</li>
+<li>Biscuit/Zopa: £10 in hours</li>
+<li>Total: £15+</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>TIER 2: Medium speed (2-3 days)</strong>
+<ul class="resource-list">
+<li>Revolut: Spend £1 get £20</li>
+<li>PayPal: Spend £5 get £10</li>
+<li>Total: £30</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>TIER 3: Bigger rewards (3-7 days)</strong>
+<ul class="resource-list">
+<li>Lloyds Bank: £50 for new account</li>
+<li>Other bank switches: Check MoneySavingExpert.com</li>
+<li>Total: £50+</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>TIER 4: Last resort credit</strong>
+<ul class="resource-list">
+<li>Zable credit builder (high interest - pay off monthly!)</li>
+<li>Use only if absolutely necessary</li>
+</ul>
+</div>
+
+<strong>TOTAL POTENTIAL: £100+ within a week</strong>`,
+                choices: [
+                    { text: "Show me food-saving tips", next: "supermarket_tips" },
+                    { text: "Show me government support", next: "council_support" }
+                ]
+            },
+
+            normal_no_id: {
+                text: `<strong>PLAN WITHOUT ID:</strong>
+
+<div class="link-box warning">
+<strong>IMMEDIATE:</strong>
+<ul class="resource-list">
+<li>Apply for provisional driving license (£34, ~1 week)</li>
+<li>Or expedited passport if urgent</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>MEANWHILE:</strong>
+<ul class="resource-list">
+<li>Council crisis grant</li>
+<li>Citizens Advice support</li>
+<li>Food banks via OLIO</li>
+<li>Community support groups</li>
+<li>Odd jobs (Facebook, Gumtree)</li>
+<li>Sell unwanted items</li>
+</ul>
+</div>`,
+                choices: [
+                    { text: "Continue", next: "supermarket_tips" }
+                ]
+            },
+
+            supermarket_tips: {
+                text: `<strong>🛒 MAKING YOUR MONEY GO FURTHER:</strong>
+
+<div class="link-box">
+<strong>CHEAP FOOD STRATEGIES:</strong>
+<ul class="resource-list">
+<li><strong>Too Good To Go app</strong> - £3-6 gets you bags worth £10-15</li>
+<li>ASDA bags can last 6 days for ~£6</li>
+<li><strong>Sunday evenings</strong> - Yellow sticker deals at supermarkets near closing</li>
+<li><strong>OLIO app</strong> - Completely FREE food pickups</li>
+<li><strong>Food Heroes on OLIO</strong> - Collect expiring supermarket food and give away free</li>
+<li><strong>Basics ranges</strong> - Tesco Everyday, Asda Smart Price, Sainsbury's Basics</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>MEAL PLANNING:</strong>
+<ul class="resource-list">
+<li>Rice & beans = cheapest calories</li>
+<li>Pasta with budget sauce</li>
+<li>Bread, butter, eggs = versatile basics</li>
+<li>Frozen vegetables = cheap, nutritious, last long</li>
+</ul>
+</div>`,
+                choices: [
+                    { text: "Show me government support options", next: "council_support" },
+                    { text: "Show me all resources summary", next: "final_summary" }
+                ]
+            },
+
+            council_support: {
+                text: `<strong>🏛️ GOVERNMENT & COUNCIL SUPPORT:</strong>
+
+<div class="link-box">
+<strong>COUNCIL CRISIS GRANT:</strong>
+<ul class="resource-list">
+<li>Emergency cash grants for people in crisis</li>
+<li>Google: "[Your area] council crisis grant"</li>
+<li>Call and ask for welfare/crisis team</li>
+<li>Often available same-day or within 24-48 hours</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>CITIZENS ADVICE:</strong>
+<ul class="resource-list">
+<li>Website: citizensadvice.org.uk</li>
+<li>Phone: 0800 144 8848</li>
+<li><strong>Can provide:</strong>
+  - Food bank vouchers
+  - Fuel vouchers (convertible to cash at post office!)
+  - Advice on benefits
+  - Debt help
+  - Housing support</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>BENEFITS CHECK:</strong>
+<ul class="resource-list">
+<li>Universal Credit - Main benefit</li>
+<li>Apply at gov.uk/universal-credit</li>
+<li>Can get advance payment while waiting</li>
+<li>Use benefits calculator to see what you're entitled to</li>
+</ul>
+</div>`,
+                choices: [
+                    { text: "View complete resource summary", next: "final_summary" }
+                ]
+            },
+
+            final_summary: {
+                text: `<strong>📋 COMPLETE RESOURCE SUMMARY:</strong>
+
+<div class="link-box">
+<strong>🆘 IMMEDIATE (0-4 hours):</strong>
+<ul class="resource-list">
+<li>OLIO app - Free food</li>
+<li>Email Citizens Advice</li>
+<li>Call council crisis team</li>
+<li>Ask neighbors/friends</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>💰 SAME DAY MONEY (with ID):</strong>
+<ul class="resource-list">
+<li><a href="https://customers.payzilch.com/signup?inviteCode=YfTRC0" target="_blank">Zilch - £5</a></li>
+<li>Biscuit/Zopa - £10</li>
+<li><a href="https://py.pl/qya8oD29pO" target="_blank">PayPal - £10</a></li>
+<li><a href="https://revolut.com/referral/?referral-code=tomfd6a!JUL1-26-AR-H2&geo-redirect" target="_blank">Revolut - £20</a></li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>🏦 BIGGER MONEY (2-7 days):</strong>
+<ul class="resource-list">
+<li><a href="https://apply.lloydsbank.co.uk/sales-content/cwa/l/onboardpca/index-app.html" target="_blank">Lloyds Bank - £50</a></li>
+<li>Other bank switches</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>🥫 FOOD RESOURCES:</strong>
+<ul class="resource-list">
+<li>OLIO app</li>
+<li>Too Good To Go app</li>
+<li>Food banks (via Citizens Advice)</li>
+<li>Sunday yellow stickers</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>🆘 EMERGENCY SUPPORT:</strong>
+<ul class="resource-list">
+<li>Council crisis grant</li>
+<li>Citizens Advice: 0800 144 8848</li>
+<li>Fuel vouchers → Cash at post office</li>
+<li>Local churches/charities</li>
+</ul>
+</div>
+
+<div class="link-box warning">
+<strong>⚠️ LAST RESORT (High Interest):</strong>
+<ul class="resource-list">
+<li><a href="https://zable.co.uk/join?c=tom-d4c40&type=cardsApplication" target="_blank">Zable credit builder</a></li>
+<li>PAY OFF MONTHLY to avoid interest!</li>
+</ul>
+</div>
+
+<strong>Remember: You're not alone. People want to help. Don't be afraid to ask.</strong>
+
+<span class="warning">📱 Save this page (bookmark it) to reference later!</span>`,
+                choices: [
+                    { text: "Restart guide", next: "start" },
+                    { text: "Learn prevention tips", next: "prevention" }
+                ]
+            },
+
+            prevention: {
+                text: `<strong>🛡️ PREVENTING FUTURE EMERGENCIES:</strong>
+
+<div class="link-box">
+<strong>BUILD AN EMERGENCY FUND:</strong>
+<ul class="resource-list">
+<li>Even £1/week = £52/year safety net</li>
+<li>Aim for £500 emergency fund</li>
+<li>Keep in easy-access savings account</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>KNOW YOUR RESOURCES BEFORE YOU NEED THEM:</strong>
+<ul class="resource-list">
+<li>Register for Citizens Advice now</li>
+<li>Know your council crisis grant exists</li>
+<li>Download OLIO/Too Good To Go early</li>
+<li>Join local community groups</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>BUDGETING BASICS:</strong>
+<ul class="resource-list">
+<li>Track every penny for one month</li>
+<li>Identify where money goes</li>
+<li>Cut unnecessary subscriptions</li>
+<li>Use budgeting apps (many free)</li>
+</ul>
+</div>
+
+<div class="link-box">
+<strong>BUILD A SUPPORT NETWORK:</strong>
+<ul class="resource-list">
+<li>Stay connected with friends/family</li>
+<li>Join local community groups</li>
+<li>Don't isolate - people want to help</li>
+</ul>
+</div>
+
+<strong>The best time to prepare for an emergency is before it happens.</strong>`,
+                choices: [
+                    { text: "Back to summary", next: "final_summary" },
+                    { text: "Restart guide", next: "start" }
+                ]
+            }
+        };
+
+        function renderScene(sceneName) {
+            const scene = scenes[sceneName];
+            const gameScreen = document.getElementById('game-screen');
+            
+            let html = `<div class="message">${scene.text}</div>`;
+            
+            if (scene.choices && scene.choices.length > 0) {
+                html += '<div class="choices">';
+                scene.choices.forEach((choice, index) => {
+                    html += `<button onclick="handleChoice('${sceneName}', ${index})">${choice.text}</button>`;
+                });
+                html += '</div>';
+            }
+            
+            gameScreen.innerHTML = html;
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function handleChoice(sceneName, choiceIndex) {
+            const choice = scenes[sceneName].choices[choiceIndex];
+            
+            // Update game state
+            if (choice.urgency !== undefined) {
+                gameData.urgencyLevel = choice.urgency;
+            }
+            if (choice.hasID !== undefined) {
+                gameData.hasID = choice.hasID;
+            }
+            
+            // Track completed steps
+            if (sceneName !== 'start' && sceneName !== 'assess_urgency') {
+                const stepName = sceneName.replace(/_/g, ' ').toUpperCase();
+                if (!gameData.completedSteps.includes(stepName)) {
+                    gameData.completedSteps.push(stepName);
+                    updateProgress();
+                }
+            }
+            
+            // Navigate to next scene
+            renderScene(choice.next);
+        }
+
+        function updateProgress() {
+            const progressDiv = document.getElementById('progress');
+            const progressList = document.getElementById('progress-list');
+            
+            if (gameData.completedSteps.length > 0) {
+                progressDiv.style.display = 'block';
+                progressList.innerHTML = gameData.completedSteps
+                    .map(step => `<div class="completed-step">✓ ${step}</div>`)
+                    .join('');
+            }
+        }
+
+        // Start the game
+        renderScene('start');
+    </script>
+</body>
+</html>

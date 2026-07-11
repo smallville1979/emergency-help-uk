@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Emergency money & food help UK - Get cash and support TODAY">
+    <title>Emergency Help UK 🆘</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 96px;
+            height: 96px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .profile h1 {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .profile p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .link-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            text-decoration: none;
+            display: block;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .link-card.urgent {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .link-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .link-card.urgent .link-title {
+            color: white;
+        }
+
+        .link-desc {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .link-card.urgent .link-desc {
+            color: rgba(255,255,255,0.95);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-right: 5px;
+            margin-top: 8px;
+        }
+
+        .tag.free {
+            background: #28a745;
+            color: white;
+        }
+
+        .tag.instant {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .tag.money {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .section-divider {
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            margin: 30px 0 20px;
+            font-size: 1.1em;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            margin-top: 30px;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile">
+            <div class="avatar">🆘</div>
+            <h1>Emergency Help UK</h1>
+            <p>Get money & food TODAY<br>Free resources for financial emergencies</p>
+        </div>
+
+        <!-- URGENT -->
+        <a href="#" onclick="alert('1. Download OLIO app NOW (free food)\n2. Call Citizens Advice: 0800 144 8848\n3. Google: [your city] council crisis grant\n4. Ask a neighbor for food - people WILL help'); return false;" class="link-card urgent">
+            <div class="link-title">⚠️ HAVEN'T EATEN? TAP HERE FIRST</div>
+            <div class="link-desc">Emergency food & support available RIGHT NOW</div>
+        </a>
+
+        <!-- SECTION: FREE FOOD -->
+        <div class="section-divider">🍽️ FREE FOOD (0-4 hours)</div>
+
+        <a href="https://olioex.com/" target="_blank" class="link-card">
+            <div class="link-title">OLIO - Free Food App</div>
+            <div class="link-desc">Pick up free food near you today. No ID, no cost.</div>
+            <span class="tag free">FREE</span>
+            <span class="tag instant">INSTANT</span>
+        </a>
+
+        <a href="https://www.citizensadvice.org.uk/" target="_blank" class="link-card">
+            <div class="link-title">Food Bank Vouchers</div>
+            <div class="link-desc">Citizens Advice: 0800 144 8848 - Emergency food vouchers same day</div>
+            <span class="tag free">FREE</span>
+        </a>
+
+        <a href="https://toogoodtogo.com/en-gb" target="_blank" class="link-card">
+            <div class="link-title">Too Good To Go</div>
+            <div class="link-desc">£3-6 gets you £10-15 worth of food. ASDA bags last 6 days.</div>
+            <span class="tag instant">£3-6</span>
+        </a>
+
+        <!-- SECTION: INSTANT MONEY -->
+        <div class="section-divider">💰 GET MONEY TODAY (with ID)</div>
+
+        <a href="https://customers.payzilch.com/signup?inviteCode=YfTRC0" target="_blank" class="link-card">
+            <div class="link-title">Zilch - £5 FREE</div>
+            <div class="link-desc">Sign up, get £5 instantly. Interest-free credit available.</div>
+            <span class="tag money">£5</span>
+            <span class="tag instant">INSTANT</span>
+        </a>
+
+        <a href="https://revolut.com/referral/?referral-code=tomfd6a!JUL1-26-AR-H2&geo-redirect" target="_blank" class="link-card">
+            <div class="link-title">Revolut - £20 Reward</div>
+            <div class="link-desc">Spend £1, get £20 back. Link with PayPal for flexibility.</div>
+            <span class="tag money">£20</span>
+        </a>
+
+        <a href="https://py.pl/qya8oD29pO" target="_blank" class="link-card">
+            <div class="link-title">PayPal - £10 Reward</div>
+            <div class="link-desc">Spend £5, get £10. Use for Too Good To Go or shops.</div>
+            <span class="tag money">£10</span>
+        </a>
+
+        <a href="https://playatom.co.uk/register?ref=TOM-C5850D8B" target="_blank" class="link-card">
+            <div class="link-title">Atom Bank - Bonus</div>
+            <div class="link-desc">Digital bank with signup rewards. Save and earn interest.</div>
+            <span class="tag money">BONUS</span>
+        </a>
+
+        <a href="https://apply.lloydsbank.co.uk/sales-content/cwa/l/onboardpca/index-app.html" target="_blank" class="link-card">
+            <div class="link-title">Lloyds Bank - £50</div>
+            <div class="link-desc">Open new account, get £50 in 3-5 days.</div>
+            <span class="tag money">£50</span>
+        </a>
+
+        <!-- SECTION: EMERGENCY SUPPORT -->
+        <div class="section-divider">🚨 EMERGENCY SUPPORT</div>
+
+        <a href="https://www.gov.uk/find-local-council" target="_blank" class="link-card">
+            <div class="link-title">Council Crisis Grant</div>
+            <div class="link-desc">Emergency cash grants. Google "[your city] council crisis grant"</div>
+            <span class="tag free">CASH HELP</span>
+        </a>
+
+        <a href="tel:08001448848" class="link-card">
+            <div class="link-title">Citizens Advice Hotline</div>
+            <div class="link-desc">0800 144 8848 - Fuel vouchers (convert to cash!) + food vouchers</div>
+            <span class="tag free">CALL NOW</span>
+        </a>
+
+        <!-- SECTION: MORE RESOURCES -->
+        <div class="section-divider">📋 MORE HELP</div>
+
+        <a href="simple-list.html" class="link-card">
+            <div class="link-title">📄 Complete Resource List</div>
+            <div class="link-desc">Full guide with all options, tips, and contacts</div>
+        </a>
+
+        <a href="index.html" class="link-card">
+            <div class="link-title">🎮 Interactive Guide</div>
+            <div class="link-desc">Step-by-step game to find the right help for your situation</div>
+        </a>
+
+        <a href="tel:116123" class="link-card">
+            <div class="link-title">💚 Mental Health Support</div>
+            <div class="link-desc">Samaritans: 116 123 (24/7 free) - If you're struggling, call.</div>
+        </a>
+
+        <footer>
+            <p>🤝 You're not alone. People want to help.</p>
+            <p style="margin-top: 15px;">
+                <a href="https://www.reddit.com/r/beermoney/" target="_blank" style="color: white; opacity: 0.9; text-decoration: underline;">💰 r/beermoney</a> • 
+                <a href="https://www.reddit.com/r/financialhelping/" target="_blank" style="color: white; opacity: 0.9; text-decoration: underline;">🆘 r/financialhelping</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9em;">📌 Bookmark this page • Share to help others</p>
+        </footer>
+    </div>
+</body>
+</html>
